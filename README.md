@@ -1,3 +1,13 @@
+# TAMBAHAN
+- halaman pengguna
+  username : Yanto
+  password : yanto123
+- halaman admin
+  username : eann
+  password : eann123
+- pindah halaman
+saat pertama kali menjalankan server aplikasi otomatis akan berada dihalaman pengguna, untuk berpindah halaman pada admin maka dibagian atas yaitu URLnya ditambahkan "/admin/login" maka otomatis akan berpindah pada halaman admin untuk mengakses beberapa fitur yang ada di halaman tersebut.
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">
