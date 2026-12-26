@@ -1,0 +1,503 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Bodoni+Moda+SC:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Cal+Sans&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Quicksand:wght@300..700&family=Raleway:ital,wght@0,100..900;1,100..900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap');
+@import url('https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css');
+
+/* Variables untuk konsistensi dan fresh look */
+:root {
+    --primary-bg: linear-gradient(135deg, #e3f2fd, #bbdefb); /* Biru PLN soft */
+    --secondary-bg: linear-gradient(135deg, #1976d2, #42a5f5); /* Biru PLN utama */
+    --accent-red: linear-gradient(45deg, #d4000c, #b10000); /* Merah PLN */
+    --accent-yellow: linear-gradient(45deg, #fef31d, #ffc107); /* Kuning PLN */
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --shadow: 0 4px 20px rgba(25, 118, 210, 0.2);
+    --shadow-dark: 0 6px 25px rgba(0, 0, 0, 0.3);
+    --border-radius: 15px;
+    --transition: 0.3s ease;
+    --text-light: #fff;
+    --text-dark: #333;
+}
+
+/* Reset dan base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", sans-serif;
+}
+
+body.admin-body {
+    margin: 0;
+    background: var(--primary-bg);
+    display: flex;
+    min-height: 100vh;
+    color: var(--text-dark);
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Sidebar umum */
+.sidebar {
+    width: 260px;
+    background: var(--accent-red);
+    color: var(--text-light);
+    display: flex;
+    flex-direction: column;
+    padding: 20px 0;
+    box-shadow: var(--shadow-dark);
+    transition: var(--transition);
+}
+
+.sidebar-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 0 20px;
+}
+
+.sidebar-header h2 {
+    margin: 0;
+    font-size: 22px;
+    color: var(--text-light);
+    font-weight: 600;
+}
+
+.sidebar-header p {
+    margin-top: 8px;
+    font-size: 16px;
+    color: #ffcccc;
+}
+
+.menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex: 1;
+}
+
+.menu li {
+    margin: 8px 0;
+}
+
+.menu a {
+    text-decoration: none;
+    color: var(--text-light);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    transition: var(--transition);
+    border-radius: 8px;
+    margin: 0 10px;
+}
+
+.menu a i {
+    margin-right: 12px;
+    font-size: 20px;
+}
+
+.menu a:hover, .menu .active a {
+    background: var(--accent-yellow);
+    color: #1a1d20;
+    transform: translateX(5px);
+}
+
+.logout {
+    margin-top: auto;
+    color: #ff6b6b;
+}
+
+/* Dashboard content umum */
+.dashboard-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.dashboard-header {
+    text-align: center;
+    background: var(--secondary-bg);
+    padding: 40px 20px;
+    box-shadow: var(--shadow);
+    color: var(--text-light);
+}
+
+.dashboard-header h1 {
+    font-size: 28px;
+    margin: 0;
+    font-weight: 600;
+}
+
+.content-area {
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.dashboard-card {
+    background: var(--accent-yellow);
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    text-align: center;
+    font-size: 16px;
+    width: 100%;
+    max-width: 1200px;
+    margin-bottom: 20px;
+    transition: var(--transition);
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-dark);
+}
+
+/* Logo */
+.loggo {
+    width: 200px;
+    height: 200px;
+    background: url('/image/favicon.jpg') no-repeat center/cover;
+    border-radius: 50%;
+    box-shadow: var(--shadow-dark);
+    margin: 20px auto;
+    transition: var(--transition);
+}
+
+.loggo:hover {
+    transform: scale(1.05);
+}
+
+/* Form elements */
+.filter-tahun, .export-form {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.lbl {
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.slct {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    background: #fff;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.slct:hover {
+    border-color: #1976d2;
+    box-shadow: 0 0 5px rgba(25, 118, 210, 0.5);
+}
+
+.export-btn {
+    background: var(--accent-red);
+    color: var(--text-light);
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.export-btn:hover {
+    background: linear-gradient(45deg, #b10000, #8f0000);
+    transform: translateY(-2px);
+}
+
+/* School cards */
+.school-list {
+    width: 100%;
+    max-width: 1200px;
+}
+
+.school-card {
+    background: #fff;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    margin-bottom: 15px;
+    transition: var(--transition);
+}
+
+.school-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-dark);
+}
+
+.school-header {
+    background: var(--accent-red);
+    color: var(--text-light);
+    padding: 15px 20px;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.school-header:hover {
+    background: linear-gradient(45deg, #b10000, #8f0000);
+}
+
+.school-header small {
+    font-weight: normal;
+    font-size: 14px;
+    color: #ffdddd;
+}
+
+.school-body {
+    display: none;
+    background: #fafafa;
+    padding: 20px;
+    border-top: 1px solid #ddd;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from { max-height: 0; opacity: 0; }
+    to { max-height: 500px; opacity: 1; }
+}
+
+.school-body.show {
+    display: block;
+}
+
+.school-body p {
+    margin: 0 0 15px 0;
+    font-weight: 500;
+}
+
+/* Tables */
+.student-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.student-table th {
+    background: var(--accent-red);
+    color: var(--text-light);
+    padding: 12px;
+    text-align: left;
+    font-weight: 600;
+}
+
+.student-table td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+.student-table tr:hover {
+    background: #f8f8f8;
+}
+
+.student-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Buttons */
+.foto-btn {
+    background: var(--accent-red);
+    color: var(--text-light);
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 5px 0;
+    transition: var(--transition);
+    font-weight: 500;
+}
+
+.foto-btn:hover {
+    background: linear-gradient(45deg, #b10000, #8f0000);
+    transform: translateY(-2px);
+}
+
+/* Popup */
+.popup {
+    display: none;
+    position: fixed;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    animation: fadeIn 0.3s ease;
+}
+
+.popup-content {
+    max-width: 80%;
+    max-height: 80%;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-dark);
+}
+
+.close {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    color: var(--text-light);
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.close:hover {
+    color: #ff6b6b;
+}
+
+/* Login specific */
+.box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    width: 450px;
+    display: flex;
+    flex-direction: column;
+    padding: 0 15px;
+}
+
+.hdr {
+    color: var(--text-light);
+    font-size: 30px;
+    display: flex;
+    justify-content: center;
+    padding: 10px 0;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.input-field {
+    display: flex;
+    flex-direction: column;
+}
+
+.input {
+    height: 45px;
+    width: 100%;
+    border: none;
+    outline: none;
+    border-radius: 30px;
+    color: var(--text-light);
+    padding: 0 0 0 42px;
+    background: var(--glass-bg);
+    transition: var(--transition);
+}
+
+.input:focus {
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+i {
+    position: relative;
+    top: -31px;
+    left: 17px;
+    color: var(--text-light);
+}
+
+::-webkit-input-placeholder {
+    color: #ddd;
+}
+
+.btn {
+    border: none;
+    border-radius: 30px;
+    font-size: 15px;
+    height: 45px;
+    width: 100%;
+    outline: none;
+    background: var(--accent-yellow);
+    cursor: pointer;
+    transition: var(--transition);
+    color: #333;
+    font-weight: 600;
+}
+
+.btn:hover {
+    box-shadow: 0 4px 15px rgba(255, 193, 7, 0.5);
+    transform: translateY(-2px);
+}
+
+/* Bar for identitas */
+.bar {
+    width: 100%;
+    padding: 20px 30px;
+    color: var(--text-light);
+    background: var(--secondary-bg);
+    box-shadow: var(--shadow);
+}
+
+.bar .h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Weew for identitas */
+.wew {
+    flex: 1;
+    background: transparent;
+    padding: 20px 40px;
+}
+
+/* Responsivitas */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        position: fixed;
+        left: -100%;
+        top: 0;
+        height: 100vh;
+        z-index: 1000;
+    }
+    .sidebar.active {
+        left: 0;
+    }
+    .dashboard-content {
+        margin-left: 0;
+    }
+    .content-area {
+        padding: 20px;
+    }
+    .dashboard-card {
+        width: 100%;
+        padding: 20px;
+    }
+    .school-list {
+        width: 100%;
+    }
+    .student-table {
+        font-size: 14px;
+    }
+    .student-table th, .student-table td {
+        padding: 8px;
+    }
+    .container {
+        width: 100%;
+        max-width: 380px;
+    }
+}
